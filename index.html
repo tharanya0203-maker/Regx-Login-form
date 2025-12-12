@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Arena</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-96">
+
+        <h1 class="text-center text-2xl font-bold mb-6 font-family-popins">Login Arena</h1>
+
+        <form id="loginForm" class="space-y-4">
+            <!-- Name -->
+   
+            <div>
+                <input type="text" placeholder="Enter your name" id="name"
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500">
+                <span class="nameerror text-red-500 text-sm hidden">Invalid Name</span>
+            </div>
+
+            <!-- Email -->
+            <div>
+                <input type="text" placeholder="Email-id" id="email"
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500">
+                <span class="emailerror text-red-500 text-sm hidden">Invalid Email-id</span>
+            </div>
+
+            <!-- Phone -->
+            <div>
+                <input type="text" placeholder="Phone No" id="phone"
+                    class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-blue-500">
+                <span class="phoneError text-red-500 text-sm hidden">Must contain 10 digits</span>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit"
+                class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition-colors"
+                id="submitBtn">Submit</button>
+        </form>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const submitBtn = document.getElementById("submitBtn");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name");
+            const email = document.getElementById("email");
+            const phone = document.getElementById("phone");
+
+            const nameRegx = /^[a-zA-Z ]+$/;
+            const emailRegx = /^[a-zA-Z0-9]+@gmail\.com$/;
+            const phoneRegx = /^\d{10}$/;
+
+            let validation = true;
+
+            // Name
+            if (!nameRegx.test(name.value)) {
+                document.querySelector(".nameerror").classList.remove("hidden");
+                validation = false;
+            } else {
+                document.querySelector(".nameerror").classList.add("hidden");
+            }
+
+            // Email
+            if (!emailRegx.test(email.value)) {
+                document.querySelector(".emailerror").classList.remove("hidden");
+                validation = false;
+            } else {
+                document.querySelector(".emailerror").classList.add("hidden");
+            }
+
+            // Phone
+            if (!phoneRegx.test(phone.value)) {
+                document.querySelector(".phoneError").classList.remove("hidden");
+                validation = false;
+            } else {
+                document.querySelector(".phoneError").classList.add("hidden");
+            }
+
+            if (validation) {
+                alert("Form submitted successfully!!");
+                form.reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
